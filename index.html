@@ -2,148 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Support my work · P4inz</title>
+<meta name="color-scheme" content="light dark">
+<title>Support my work | P4inz</title>
 <meta property="og:title" content="Support my work | P4inz">
 <meta property="og:description" content="Free tools, made alone. Buy me a coffee from anywhere, or UPI in India.">
 <meta name="description" content="Support my free tools. Buy me a coffee from anywhere in the world, or pay by UPI if you are in India. Any amount.">
-<meta name="theme-color" content="#140b26">
+<meta name="theme-color" content="#f9f2d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a0c3a" media="(prefers-color-scheme: dark)">
 <style>
-  :root{--bg:#140b26;--panel:#1c1236;--line:#33244f;--text:#efeaff;--muted:#b3a9d1;--accent:#f0b45e;--accent-hi:#ffc878}
+  @font-face{font-family:"Commune";src:url(fonts/commune.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Fliege Mono";src:url(fonts/fliege-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  /* the same colours as atharvapatil.tech, in both themes */
+  :root{--bg:#f9f2d8;--s1:#ede7cd;--text:#180d32;--muted:#443e62;--faint:#5e577b;--accent:#552f9f;--ink:#180d32;--onink:#f9f2d8;--shadow:#552f9f}
+  @media (prefers-color-scheme:dark){:root{--bg:#1a0c3a;--s1:#241250;--text:#f2ebd5;--muted:#cdc2a1;--faint:#ac9f74;--accent:#fbcb2f;--ink:#f2ebd5;--onink:#1a0c3a;--shadow:#fbcb2f}}
   *{box-sizing:border-box}
   html{background:var(--bg)}
-  /* the profile picture, large and faded, as background art */
-  body::before{content:"";position:fixed;z-index:-1;pointer-events:none;width:min(95vw,680px);aspect-ratio:1;right:-22%;top:-14%;border-radius:50%;background:url(pfp.jpg) center/cover;opacity:.17;filter:blur(.5px);-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
-  body{
-    margin:0;min-height:100vh;color:var(--text);
-    font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));
-  }
-  main{max-width:420px;margin:0 auto}
-
-  .who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-  .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--line);display:block}
-  .who b{display:block;font-size:1.05rem}
-  .who span{color:var(--muted);font-size:.92rem}
-
-  h1{font:400 2.1rem/1.2 Georgia,"Iowan Old Style","Palatino Linotype",serif;margin:0 0 14px}
-  p{margin:0 0 14px}
-  .small{color:var(--muted);font-size:.93rem}
-
-  .pay{
-    display:none;justify-content:center;align-items:center;min-height:52px;margin:22px 0 6px;padding:0 20px;border-radius:12px;
-    background:var(--accent);color:#1c1530;font-weight:700;font-size:1.05rem;text-decoration:none;
-  }
-  .pay:hover{background:var(--accent-hi)}
-
-  .qr{display:block;width:230px;max-width:100%;margin:22px 0 10px;background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:808/880;border:1px solid var(--line)}
+  body{margin:0;min-height:100vh;color:var(--text);font:400 16px/1.6 "Fliege Mono",ui-monospace,Consolas,monospace;padding:max(24px,env(safe-area-inset-top)) clamp(16px,4vw,56px) max(24px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+  .page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+  .who{display:flex;align-items:center;gap:14px}
+  .who img{width:56px;height:56px;object-fit:cover;border:2px solid var(--ink);display:block}
+  .who b{display:block;font-weight:600}
+  .who span{color:var(--muted);font-size:.875rem}
+  h1{font:400 clamp(2.8rem,9vw,5.6rem)/.95 "Commune",Impact,sans-serif;margin:24px 0 20px;letter-spacing:.005em}
+  p{margin:0 0 14px;max-width:34rem}
+  .small{color:var(--muted);font-size:.875rem}
+  .stack{display:grid;gap:28px;align-content:start}
+  .plate{border:2px solid var(--ink);background:var(--s1);padding:20px;box-shadow:6px 6px 0 var(--shadow)}
+  .plate h2{font:400 1.7rem/1 "Commune",Impact,sans-serif;margin:0 0 6px}
+  .plate h2 em{display:block;margin-top:6px;font:400 .8rem/1.3 "Fliege Mono",monospace;font-style:normal;color:var(--muted)}
+  /* buttons are square and change colour, nothing lifts */
+  .btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin:16px 0 0;padding:0 20px;border:2px solid var(--ink);background-color:var(--ink);color:var(--onink);font:600 1rem "Fliege Mono",monospace;text-decoration:none;cursor:pointer}
+  .btn:hover{background-color:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .btn.ghost{background-color:transparent;color:var(--text);min-height:44px;margin:0;padding:0 16px;font-size:.875rem}
+  .btn.ghost:hover{background-color:var(--ink);color:var(--onink);border-color:var(--ink)}
+  .pay{display:none}
+  .qr{display:block;width:230px;max-width:100%;margin:18px 0 8px;background:#fff;border:2px solid var(--ink);overflow:hidden;aspect-ratio:808/880}
   .qr img{display:block;width:112%;height:auto;margin:-6% 0 0 -6%}
-
-  .id{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
-  code{font:1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:8px}
-  button{font:inherit;font-size:.92rem;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
-  button:hover{background:var(--panel)}
-
-  /* On a phone the button opens the UPI app. On a computer there is no UPI app, so the QR is shown instead. */
+  .bmcqr{display:block;width:132px;height:132px;margin:18px 0 0;background:#fff;border:2px solid var(--ink)}
+  .id{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+  code{font:600 1rem "Fliege Mono",monospace;border:2px solid var(--ink);padding:9px 12px;background:var(--bg)}
+  /* a phone opens the UPI app; a computer has none, so it shows the code to scan */
   @media (hover:none) and (pointer:coarse){.pay{display:flex}.qr,.scan{display:none}}
-
-
-  .card{border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);border-radius:16px;padding:20px 20px 18px;margin:22px 0 0}
-  .card h2{font:600 1.05rem/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0 0 4px}
-  .card h2 em{font-style:normal;color:var(--muted);font-weight:400;font-size:.9rem}
-  .bmc{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;margin:14px 0 0;padding:0 20px;border-radius:12px;background:#FFDD00;color:#111;font-weight:700;font-size:1.05rem;text-decoration:none}
-  .bmc:hover{background:#ffe94d}
-  .bmc svg{width:22px;height:22px}
-  .bmcqr{display:block;width:132px;height:132px;margin:16px auto 0;border-radius:10px;background:#fff}
-  .card .qr{margin-top:14px}
-  .card .pay{margin-top:14px}
-  a:focus-visible,button:focus-visible{outline:3px solid #cdb8ff;outline-offset:3px}
-  .free ul{list-style:none;margin:10px 0 0;padding:0}
-  .free li{padding:10px 0;border-top:1px dashed var(--line)}
+  .free ul{list-style:none;margin:12px 0 0;padding:0}
+  .free li{padding:10px 0;border-top:2px dashed var(--faint)}
   .free li:first-child{border-top:0}
-  .free a{color:#cdb8ff;font-weight:600}
-  .free span{display:block;color:var(--muted);font-size:.9rem}
-  .note{font:400 1.35rem/1.3 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#f0b45e;margin:26px 0 0;transform:rotate(-1.5deg)}
-
-  /* hand-made touches */
-  .print{margin:30px 0 0;padding:12px 12px 10px;background:#f0ece4;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-1.6deg);position:relative;max-width:520px}
-  .print::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(232,214,170,.78);transform:rotate(3deg)}
-  .print img{display:block;width:100%;height:auto;border-radius:2px}
-  .print figcaption{font:400 1.2rem/1.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#3a2f5c;text-align:center;padding:10px 0 2px}
-  h1{color:#f4efe4}
-
-  /* phones and narrow windows: the single column above stays */
-  .page{max-width:420px;margin:0 auto}
-  main{max-width:none}
-
-  /* tablets and desktops: landscape layout, big headline left, ways to give right */
+  .free a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .free a:hover{color:var(--accent)}
+  .free span{display:block;color:var(--muted);font-size:.875rem}
+  .note{font:400 2rem/1.1 "Commune",Impact,sans-serif;color:var(--accent);margin:28px 0 0}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  footer{margin-top:8px;color:var(--muted);font-size:.8125rem;border-top:2px dashed var(--faint);padding-top:16px}
+  footer a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+  footer a:hover{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--onink);border:2px solid var(--ink);padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.on{opacity:1}
   @media (min-width:900px){
-    body{padding:56px 48px;display:flex;align-items:center}
-    body::before{width:min(60vw,820px);right:-8%;top:-18%;opacity:.2}
-    .page{max-width:1180px;width:100%;display:grid;grid-template-columns:1.05fr 1fr;column-gap:72px;row-gap:0;align-items:start}
-    .intro{position:sticky;top:48px}
-    h1{font-size:clamp(3.2rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:6px 0 22px}
-    .intro p{font-size:1.15rem;max-width:34rem}
-    .who img{width:76px;height:76px}
-    .stack .card:first-child{margin-top:0}
-    .card{padding:24px 26px 22px}
-    .page footer{grid-column:1 / -1;margin-top:56px}
+    .page{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:72px;align-items:start;padding-top:24px}
+    .intro{position:sticky;top:32px}
+    .page footer{grid-column:1 / -1}
     .qr{width:250px}
   }
-  @media (min-width:1500px){
-    .page{max-width:1380px;column-gap:110px}
-    body{font-size:18px}
-  }
-  @media (prefers-reduced-motion:no-preference){
-    .print{transition:transform .3s}
-    .print:hover{transform:rotate(-.4deg) translateY(-3px)}
-  }
-  footer{margin-top:42px;color:#9a8fbb;font-size:.85rem}
-  footer a{color:#cdb8ff}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
-  .toast.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
 <main class="page">
 <div class="intro">
   <div class="who">
-    <img src="pfp.jpg" alt="P4inz profile picture" width="64" height="64">
+    <img src="pfp.jpg" alt="P4inz profile picture" width="56" height="56">
     <div><b>Atharva Patil</b><span>P4inz</span></div>
   </div>
-
-  <h1>Support my work</h1>
-  <p>I make tools for artists and other people who make things: Kanvaz, Obscura, Glint, MINK and a few more. I build them alone and keep them free. If one saved you some time and you feel like chipping in, any amount helps. Thank you.</p>
+  <h1>You got it for free. If it helped, send a dollar.</h1>
+  <p>I make tools for artists and other people who make things: Kanvaz, Obscura, Glint, MINK and a few more. I build them alone and keep them free. If one saved you some time, any amount helps. Thank you.</p>
   <p class="small">No account, no subscription, no perks. Pick the amount yourself.</p>
-
-  <figure class="print">
-    <img src="https://raw.githubusercontent.com/p4inz-code/kanvaz/main/assets/readme/wall.jpg" alt="Kanvaz boards pinned up like prints on a reference wall" loading="lazy">
-    <figcaption>made alone, for artists</figcaption>
-  </figure>
+  <p class="note">Thank you, really. Atharva</p>
 </div>
 <div class="stack">
-  <section class="card" aria-labelledby="h-bmc">
+  <section class="plate" aria-labelledby="h-bmc">
     <h2 id="h-bmc">Anywhere in the world <em>cards and wallets</em></h2>
-    <a class="bmc" href="https://buymeacoffee.com/p4inz" rel="noopener">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24h32v12a16 16 0 0 1-16 16h0a16 16 0 0 1-16-16V24Z"/><path d="M46 28h4a6 6 0 0 1 0 12h-5"/></svg>
-      Buy me a coffee
-    </a>
+    <a class="btn" href="https://buymeacoffee.com/p4inz" rel="noopener">Buy me a coffee</a>
     <img class="bmcqr" src="bmc-qr.svg" alt="QR code for buymeacoffee.com/p4inz" width="132" height="132">
   </section>
 
-  <section class="card" aria-labelledby="h-upi">
+  <section class="plate" aria-labelledby="h-upi">
     <h2 id="h-upi">In India <em>UPI, no fee</em></h2>
-    <a class="pay" id="pay" href="upi://pay?pa=9321614988@jio&amp;pn=Atharva%20Patil&amp;cu=INR&amp;tn=Support%20P4inz">Pay with UPI</a>
-
+    <a class="btn pay" id="pay" href="upi://pay?pa=9321614988@jio&amp;pn=Atharva%20Patil&amp;cu=INR&amp;tn=Support%20P4inz">Pay with UPI</a>
     <div class="qr"><img src="upi-qr.jpeg" alt="UPI QR code for Atharva Patil. Scan it with any UPI app." width="808" height="880"></div>
     <p class="small scan">Scan with any UPI app.</p>
-
-    <div class="id"><code id="upiId">9321614988@jio</code><button id="copy" type="button" aria-label="Copy UPI ID">Copy</button></div>
+    <div class="id"><code id="upiId">9321614988@jio</code><button class="btn ghost" id="copy" type="button" aria-label="Copy UPI ID">Copy</button></div>
   </section>
 
-  <section class="card free" aria-labelledby="h-free">
+  <section class="plate free" aria-labelledby="h-free">
     <h2 id="h-free">No money to spare? <em>These help just as much</em></h2>
     <ul>
       <li><a href="https://github.com/p4inz-code/kanvaz" rel="noopener">Star Kanvaz on GitHub</a><span>It is how other artists find it.</span></li>
@@ -153,10 +105,8 @@
     </ul>
   </section>
 
-  <p class="note">thank you, really. Atharva</p>
 </div>
-
-  <footer>Atharva Patil | P4inz | P4inz Interactive Labs · <a href="https://atharvapatil.tech/support/">All the free tools</a> · <a href="https://github.com/p4inz-code">GitHub</a></footer>
+<footer>Atharva Patil | P4inz | P4inz Interactive Labs · <a href="https://atharvapatil.tech/support/">All the free tools</a> · <a href="https://github.com/p4inz-code">GitHub</a></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
